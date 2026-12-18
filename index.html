@@ -42,7 +42,7 @@
       }, { once: true });
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=79">
+  <link rel="stylesheet" href="styles.css?v=82">
   <link rel="expect" href="#page-script" blocking="render">
 </head>
 <body>
@@ -396,27 +396,30 @@
     let coverProgress = -1;
     let coverOffset = -1;
 
+    // The cover is drawn at the interface's zoom but the photo behind it is not, so measure the cover as it appears on screen.
     function coverGeometry() {
       const width = layout.clientWidth;
-      const height = cover.clientHeight;
+      const box = cover.getBoundingClientRect();
+      const top = box.top - layout.getBoundingClientRect().top;
+      const height = box.height;
       const fillScale = Math.max(width / photoWidth, height / photoHeight);
       const scale = fillScale * zoomInput.valueAsNumber / 100;
       const imageWidth = photoWidth * scale;
       const imageHeight = photoHeight * scale;
       return {
-        width, height, imageWidth, imageHeight, fillScale,
+        width, height, top, imageWidth, imageHeight, fillScale,
         panWidth: Math.max(Math.abs(width - imageWidth), width * .24),
         panHeight: Math.max(Math.abs(height - imageHeight), height * .24),
       };
     }
 
     function renderFraming() {
-      const { width, height, imageWidth, imageHeight, panWidth, panHeight } = coverGeometry();
+      const { width, height, top: coverTop, imageWidth, imageHeight, panWidth, panHeight } = coverGeometry();
       const x = xInput.valueAsNumber;
       const y = yInput.valueAsNumber;
       const left = (width - imageWidth) / 2 + (x / 100 - .5) * panWidth;
-      const top = cover.offsetTop + (height - imageHeight) / 2 + (y / 100 - .5) * panHeight;
-      const coverBottom = cover.offsetTop + height;
+      const top = coverTop + (height - imageHeight) / 2 + (y / 100 - .5) * panHeight;
+      const coverBottom = coverTop + height;
       layout.style.setProperty("--cover-image-width", `${imageWidth}px`);
       layout.style.setProperty("--cover-image-height", `${imageHeight}px`);
       layout.style.setProperty("--cover-image-left", `${left}px`);
@@ -502,7 +505,7 @@
 
     function updateCover() {
       coverFrame = 0;
-      const height = cover.clientHeight;
+      const height = cover.getBoundingClientRect().height;
       const distance = (editingBackground || reducedMotion.matches) ? 0 : Math.max(0, window.scrollY);
       const progress = Math.min(distance / (height * .52), 1);
       const offset = Math.min(distance * .38, height * .7);
@@ -540,7 +543,7 @@
         const button = event.target.closest("button");
         if (!button) return;
 
-        const cardWidth = rail.firstElementChild.getBoundingClientRect().width;
+        const cardWidth = rail.firstElementChild.offsetWidth;
         const gap = parseFloat(getComputedStyle(rail).columnGap);
         rail.scrollBy({
           left: Number(button.dataset.step) * (cardWidth + gap),

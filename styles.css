@@ -42,6 +42,12 @@
 
 * { box-sizing: border-box; }
 
+/* Wide screens get the interface at 80%; the page frame and the profile's photo backdrop stay full size behind it,
+   so the photo still runs to the bottom of the window. */
+@media screen and (min-width: 52rem) {
+  .background-editor, .cover, .sections, .album-topbar, .album-shell { zoom: .8; }
+}
+
 body {
   min-width: 0;
   margin: 0;
@@ -735,6 +741,17 @@ button:focus-visible, .rail:focus-visible, .editor-slider input:focus-visible,
 }
 
 .album-link:hover .card-title { text-decoration: underline; }
+
+@media screen and (min-width: 52rem) {
+  .cover { min-height: 28rem; }
+  .sections { padding-bottom: calc(3rem + var(--safe-bottom)); }
+  .featured { padding-block: .8rem; }
+  .group { margin-top: 1.9375rem; }
+  .group + .group { margin-top: 3.5rem; }
+  .group-header { margin-bottom: .65rem; }
+  .row { padding-block: .65rem; }
+  .credentials-grid { row-gap: 1.1rem; }
+}
 
 .featured-copy :is(h2, p) {
   text-shadow: 0 1px 3px rgb(13 27 43 / .45);
