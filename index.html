@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#5889b7">
-  <title>아티스트 화면 와이어프레임</title>
+  <title>OSANGU - Rashisa</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/icons/favicon.png">
   <style>@view-transition { navigation: auto; }</style>
   <script>
     const pageParams = new URLSearchParams(location.search);
@@ -41,7 +42,7 @@
       }, { once: true });
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=78">
+  <link rel="stylesheet" href="styles.css?v=79">
   <link rel="expect" href="#page-script" blocking="render">
 </head>
 <body>
@@ -56,7 +57,7 @@
           ? requested
           : backgrounds[Math.floor(Math.random() * backgrounds.length)];
         const image = document.currentScript.previousElementSibling;
-        const path = `assets/profile-background-${background}`;
+        const path = `assets/backgrounds/profile-background-${background}`;
         image.srcset = `${path}.jpg 1200w, ${path}-2400.jpg 2400w`;
         image.src = `${path}.jpg`;
       }
@@ -97,7 +98,7 @@
     <div class="sections">
       <section class="featured" aria-labelledby="contact-heading">
         <div class="tile portrait">
-          <img src="assets/profile-0492.jpg" alt="모자를 쓰고 조명 옆 테이블에 앉아 있는 모습" width="721" height="960">
+          <img src="assets/photos/profile-0492.jpg" alt="모자를 쓰고 조명 옆 테이블에 앉아 있는 모습" width="721" height="960">
         </div>
         <div class="featured-copy">
           <h2 id="contact-heading" class="contact-links">
@@ -129,7 +130,7 @@
         <ul class="rows work-list" role="list">
           <li>
             <a class="row work-link" href="telepix.html#track-network">
-              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <img class="tile work-cover" src="assets/logos/telepix-cover.png" alt="" width="640" height="640">
               <span class="work-copy">
                 <span class="work-title">사업장 네트워크 인프라 구축 및 운영</span>
                 <span class="work-caption">TelePIX · DualWAN · 일 약 1,500만 flow 수집</span>
@@ -139,7 +140,7 @@
           </li>
           <li>
             <a class="row work-link" href="telepix.html#track-gpu">
-              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <img class="tile work-cover" src="assets/logos/telepix-cover.png" alt="" width="640" height="640">
               <span class="work-copy">
                 <span class="work-title">공용 GPU 운영 현황 분석과 Run:ai 도입</span>
                 <span class="work-caption">TelePIX · 3개 사이트 GPU 45장 통합 모니터링</span>
@@ -149,7 +150,7 @@
           </li>
           <li>
             <a class="row work-link" href="telepix.html#track-aws">
-              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <img class="tile work-cover" src="assets/logos/telepix-cover.png" alt="" width="640" height="640">
               <span class="work-copy">
                 <span class="work-title">AWS 인프라 구축 및 IaC</span>
                 <span class="work-caption">TelePIX · 월 AWS 비용 약 28% 절감</span>
@@ -159,7 +160,7 @@
           </li>
           <li>
             <a class="row work-link" href="telepix.html#track-data-platform">
-              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <img class="tile work-cover" src="assets/logos/telepix-cover.png" alt="" width="640" height="640">
               <span class="work-copy">
                 <span class="work-title">위성 영상 데이터 플랫폼 개발</span>
                 <span class="work-caption">TelePIX · 매일 약 3,200만 개 파일·140TB 색인</span>
@@ -169,7 +170,7 @@
           </li>
           <li>
             <a class="row work-link" href="telepix.html#track-satchat">
-              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <img class="tile work-cover" src="assets/logos/telepix-cover.png" alt="" width="640" height="640">
               <span class="work-copy">
                 <span class="work-title">SatCHAT(우주 항공 도메인 LLM) 서비스 개발</span>
                 <span class="work-caption">TelePIX · 위성사 4곳 검색·주문·웹훅 연동</span>
@@ -185,7 +186,7 @@
         <div class="card-grid">
           <a class="card album-link" href="telepix.html">
             <div class="card-shape album-art">
-              <img src="assets/telepix-cover.png" alt="" width="640" height="640" loading="lazy">
+              <img src="assets/logos/telepix-cover.png" alt="" width="640" height="640" loading="lazy">
             </div>
             <h3 class="card-title">TelePIX</h3>
             <p class="card-period"><time datetime="2023-10-23">2023.10.23</time> ~</p>
@@ -198,14 +199,14 @@
         <div class="credentials-grid">
           <ul class="education-list" aria-label="학력" role="list">
             <li class="credential-item">
-              <img class="tile school-logo" src="assets/knou-logo.png" alt="" width="256" height="256" loading="lazy">
+              <img class="tile school-logo" src="assets/logos/knou-logo.png" alt="" width="256" height="256" loading="lazy">
               <div class="credential-copy">
                 <h3>한국방송통신<wbr>대학교</h3>
                 <p><time datetime="2025-09">2025. 09</time> ~</p>
               </div>
             </li>
             <li class="credential-item">
-              <img class="tile school-logo" src="assets/dsm-logo.png" alt="" width="256" height="256" loading="lazy">
+              <img class="tile school-logo" src="assets/logos/dsm-logo.png" alt="" width="256" height="256" loading="lazy">
               <div class="credential-copy">
                 <h3><a class="credential-link" href="https://dsmhs.djsch.kr/main.do?s=dsmhs" target="_blank" rel="noopener noreferrer" title="학교 홈페이지 (새 탭)">대덕소프트웨어<wbr>마이스터<span class="credential-link-tail">고<span class="credential-link-icon" aria-hidden="true"></span></span></a></h3>
                 <p><time datetime="2021">2021</time> ~ <time datetime="2024">2024</time></p>
@@ -214,21 +215,21 @@
           </ul>
           <ul class="certificate-list" aria-label="자격증" role="list">
             <li class="credential-item">
-              <img class="tile issuer-logo" src="assets/kdata-logo.png" alt="한국데이터산업진흥원" title="한국데이터산업진흥원" width="256" height="222" loading="lazy">
+              <img class="tile issuer-logo" src="assets/logos/kdata-logo.png" alt="한국데이터산업진흥원" title="한국데이터산업진흥원" width="256" height="222" loading="lazy">
               <div class="credential-copy">
                 <h3 class="credential-name" title="SQL 개발자 (SQLD)">SQL 개발자 (SQLD)</h3>
                 <p><time datetime="2024-04-05">2024. 04. 05</time> · 82점</p>
               </div>
             </li>
             <li class="credential-item">
-              <img class="tile" src="assets/hrdk-logo.png" alt="한국산업인력공단" title="한국산업인력공단" width="180" height="180" loading="lazy">
+              <img class="tile" src="assets/logos/hrdk-logo.png" alt="한국산업인력공단" title="한국산업인력공단" width="180" height="180" loading="lazy">
               <div class="credential-copy">
                 <h3 class="credential-name" title="정보기기운용기능사">정보기기운용기능사</h3>
                 <p><time datetime="2023-07-12">2023. 07. 12</time></p>
               </div>
             </li>
             <li class="credential-item">
-              <img class="tile" src="assets/hrdk-logo.png" alt="한국산업인력공단" title="한국산업인력공단" width="180" height="180" loading="lazy">
+              <img class="tile" src="assets/logos/hrdk-logo.png" alt="한국산업인력공단" title="한국산업인력공단" width="180" height="180" loading="lazy">
               <div class="credential-copy">
                 <h3 class="credential-name" title="정보처리기능사">정보처리기능사</h3>
                 <p><time datetime="2022-07-01">2022. 07. 01</time></p>
@@ -287,7 +288,7 @@
         <div class="group-header"><h2 id="more-heading">더 둘러볼 만한 콘텐츠</h2></div>
         <ul class="rows large-rows" role="list">
           <li class="row">
-            <img class="tile" src="assets/diary-5244.jpg" alt="풀밭 위의 까치" width="480" height="480" loading="lazy">
+            <img class="tile" src="assets/diaries/diary-5244.jpg" alt="풀밭 위의 까치" width="480" height="480" loading="lazy">
             <span class="work-copy">
               <span class="work-title">2026년을 정리하며</span>
               <span class="work-caption">Diary · <time datetime="2026-12-19">2026. 12. 19</time></span>
@@ -386,7 +387,9 @@
     const zoomValue = editor.querySelector("#background-zoom-value");
     const photoWidth = Number(coverBackground.getAttribute("width"));
     const photoHeight = Number(coverBackground.getAttribute("height"));
-    const framingKey = `profile-background-framing:${coverBackground.getAttribute("src")}`;
+    // Preserve saved framing keys from before the asset folders were organized.
+    const backgroundFile = coverBackground.getAttribute("src").split("/").pop();
+    const framingKey = `profile-background-framing:assets/${backgroundFile}`;
     const editingBackground = pageParams.get("edit") === "background";
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let coverFrame = 0;
