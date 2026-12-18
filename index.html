@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5889b7">
+  <title>아티스트 화면 와이어프레임</title>
+  <style>@view-transition { navigation: auto; }</style>
+  <script>
+    const pageParams = new URLSearchParams(location.search);
+    if (pageParams.get("preview") === "tonal") {
+      document.documentElement.dataset.palette = "tonal";
+      document.querySelector('meta[name="theme-color"]').content = "#4877aa";
+    }
+
+    const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+    const returningFromAlbum = document.referrer &&
+      new URL(document.referrer).pathname === new URL("telepix.html", location.href).pathname;
+
+    if (!pageParams.has("edit") && navigationType !== "back_forward" && !returningFromAlbum) {
+      const root = document.documentElement;
+      root.dataset.entryState = "skeleton";
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const sections = document.querySelector(".sections");
+        sections.inert = true;
+        sections.setAttribute("aria-busy", "true");
+
+        function revealContent() {
+          if (root.dataset.entryState !== "skeleton") return;
+          root.dataset.entryState = "ready";
+          sections.inert = false;
+          sections.removeAttribute("aria-busy");
+        }
+
+        // Start the brief hold once the initial skeleton has been painted.
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(revealContent, 150)));
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) revealContent();
+        });
+      }, { once: true });
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=78">
+  <link rel="expect" href="#page-script" blocking="render">
+</head>
+<body>
+  <main class="layout" aria-label="아티스트 화면 와이어프레임">
+    <img class="cover-background" sizes="100vw" alt="" width="1200" height="1600" fetchpriority="high">
+    <script>
+      // Pick the cover photo here rather than in markup so only the chosen one is downloaded; ?background=<id> pins one.
+      {
+        const backgrounds = ["2205", "3994"];
+        const requested = pageParams.get("background");
+        const background = backgrounds.includes(requested)
+          ? requested
+          : backgrounds[Math.floor(Math.random() * backgrounds.length)];
+        const image = document.currentScript.previousElementSibling;
+        const path = `assets/profile-background-${background}`;
+        image.srcset = `${path}.jpg 1200w, ${path}-2400.jpg 2400w`;
+        image.src = `${path}.jpg`;
+      }
+    </script>
+    <section class="background-editor" aria-labelledby="background-editor-title" hidden>
+      <h2 id="background-editor-title">배경 위치 조정</h2>
+      <p>사진을 끌거나 슬라이더로 구도를 맞춘 뒤 완료를 눌러 주세요.</p>
+      <form class="background-framing">
+        <div class="editor-sliders">
+          <div class="editor-slider">
+            <label for="background-zoom">확대·축소</label>
+            <output id="background-zoom-value" for="background-zoom">100%</output>
+            <input id="background-zoom" name="zoom" type="range" min="20" max="220" step="5" value="100">
+          </div>
+          <div class="editor-slider">
+            <label for="background-x">가로 위치</label>
+            <input id="background-x" name="x" type="range" min="0" max="100" value="50">
+          </div>
+          <div class="editor-slider">
+            <label for="background-y">세로 위치</label>
+            <input id="background-y" name="y" type="range" min="0" max="100" value="50">
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button type="button" id="fit-background">전체 보기</button>
+          <button type="button" id="fill-background">화면 채우기</button>
+          <button type="submit">완료</button>
+        </div>
+        <p class="editor-status" role="status"></p>
+      </form>
+    </section>
+    <header class="cover" aria-labelledby="profile-name">
+      <div class="cover-profile">
+        <h1 id="profile-name" class="cover-title">오상우</h1>
+      </div>
+    </header>
+
+    <div class="sections">
+      <section class="featured" aria-labelledby="contact-heading">
+        <div class="tile portrait">
+          <img src="assets/profile-0492.jpg" alt="모자를 쓰고 조명 옆 테이블에 앉아 있는 모습" width="721" height="960">
+        </div>
+        <div class="featured-copy">
+          <h2 id="contact-heading" class="contact-links">
+            <a href="mailto:osangu.dev@gmail.com">osangu.dev@gmail.com</a>
+            <span class="contact-link-item"><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/o-sw/" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+            <span class="contact-link-item"><span aria-hidden="true">·</span><span>Resume</span></span>
+          </h2>
+          <p><span class="service-highlight">현역 산업기능요원 (<time datetime="2026-01">2026. 01</time> ~ )</span></p>
+        </div>
+        <div class="share-control">
+          <span class="chip info-badge" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="19" height="19" fill="currentColor" focusable="false">
+              <circle cx="16" cy="16" r="14.8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M12.3 14.2C14.6 12.4 17.5 10.7 18.4 12.6C18.8 13.3 18.4 14.3 18.1 15.1L14.8 23.6C14.3 24.9 14.9 25.4 16 25C17.5 24.5 19 23 20.7 21.1C19.5 24.5 16.7 27 14.2 27.2C11.8 27.3 10.9 25.6 11.8 23.2L15.2 14.4C15.7 13.2 14.8 13.3 12.3 14.2Z"/>
+              <path d="M15.8 8.7C16.9 6.6 19.5 4.5 21 4.6C21.8 4.6 21.4 5.5 20.7 6.4C19.5 7.9 17.5 9.3 16.1 9.4C15.6 9.5 15.5 9.1 15.8 8.7Z"/>
+            </svg>
+          </span>
+          <button class="chip share-button" type="button" aria-label="프로필 공유" title="프로필 공유">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3m-4 4 4-4 4 4M8 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/>
+            </svg>
+          </button>
+          <span class="share-status" role="status"></span>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="work-heading">
+        <div class="group-header"><h2 id="work-heading">인기곡</h2></div>
+        <ul class="rows work-list" role="list">
+          <li>
+            <a class="row work-link" href="telepix.html#track-network">
+              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <span class="work-copy">
+                <span class="work-title">사업장 네트워크 인프라 구축 및 운영</span>
+                <span class="work-caption">TelePIX · DualWAN · 일 약 1,500만 flow 수집</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="row work-link" href="telepix.html#track-gpu">
+              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <span class="work-copy">
+                <span class="work-title">공용 GPU 운영 현황 분석과 Run:ai 도입</span>
+                <span class="work-caption">TelePIX · 3개 사이트 GPU 45장 통합 모니터링</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="row work-link" href="telepix.html#track-aws">
+              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <span class="work-copy">
+                <span class="work-title">AWS 인프라 구축 및 IaC</span>
+                <span class="work-caption">TelePIX · 월 AWS 비용 약 28% 절감</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="row work-link" href="telepix.html#track-data-platform">
+              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <span class="work-copy">
+                <span class="work-title">위성 영상 데이터 플랫폼 개발</span>
+                <span class="work-caption">TelePIX · 매일 약 3,200만 개 파일·140TB 색인</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a class="row work-link" href="telepix.html#track-satchat">
+              <img class="tile work-cover" src="assets/telepix-cover.png" alt="" width="640" height="640">
+              <span class="work-copy">
+                <span class="work-title">SatCHAT(우주 항공 도메인 LLM) 서비스 개발</span>
+                <span class="work-caption">TelePIX · 위성사 4곳 검색·주문·웹훅 연동</span>
+              </span>
+              <span class="chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" aria-labelledby="albums-heading">
+        <div class="group-header"><h2 id="albums-heading">앨범</h2></div>
+        <div class="card-grid">
+          <a class="card album-link" href="telepix.html">
+            <div class="card-shape album-art">
+              <img src="assets/telepix-cover.png" alt="" width="640" height="640" loading="lazy">
+            </div>
+            <h3 class="card-title">TelePIX</h3>
+            <p class="card-period"><time datetime="2023-10-23">2023.10.23</time> ~</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="group features-section" aria-labelledby="features-heading">
+        <div class="group-header"><h2 id="features-heading">피처링</h2></div>
+        <div class="credentials-grid">
+          <ul class="education-list" aria-label="학력" role="list">
+            <li class="credential-item">
+              <img class="tile school-logo" src="assets/knou-logo.png" alt="" width="256" height="256" loading="lazy">
+              <div class="credential-copy">
+                <h3>한국방송통신<wbr>대학교</h3>
+                <p><time datetime="2025-09">2025. 09</time> ~</p>
+              </div>
+            </li>
+            <li class="credential-item">
+              <img class="tile school-logo" src="assets/dsm-logo.png" alt="" width="256" height="256" loading="lazy">
+              <div class="credential-copy">
+                <h3><a class="credential-link" href="https://dsmhs.djsch.kr/main.do?s=dsmhs" target="_blank" rel="noopener noreferrer" title="학교 홈페이지 (새 탭)">대덕소프트웨어<wbr>마이스터<span class="credential-link-tail">고<span class="credential-link-icon" aria-hidden="true"></span></span></a></h3>
+                <p><time datetime="2021">2021</time> ~ <time datetime="2024">2024</time></p>
+              </div>
+            </li>
+          </ul>
+          <ul class="certificate-list" aria-label="자격증" role="list">
+            <li class="credential-item">
+              <img class="tile issuer-logo" src="assets/kdata-logo.png" alt="한국데이터산업진흥원" title="한국데이터산업진흥원" width="256" height="222" loading="lazy">
+              <div class="credential-copy">
+                <h3 class="credential-name" title="SQL 개발자 (SQLD)">SQL 개발자 (SQLD)</h3>
+                <p><time datetime="2024-04-05">2024. 04. 05</time> · 82점</p>
+              </div>
+            </li>
+            <li class="credential-item">
+              <img class="tile" src="assets/hrdk-logo.png" alt="한국산업인력공단" title="한국산업인력공단" width="180" height="180" loading="lazy">
+              <div class="credential-copy">
+                <h3 class="credential-name" title="정보기기운용기능사">정보기기운용기능사</h3>
+                <p><time datetime="2023-07-12">2023. 07. 12</time></p>
+              </div>
+            </li>
+            <li class="credential-item">
+              <img class="tile" src="assets/hrdk-logo.png" alt="한국산업인력공단" title="한국산업인력공단" width="180" height="180" loading="lazy">
+              <div class="credential-copy">
+                <h3 class="credential-name" title="정보처리기능사">정보처리기능사</h3>
+                <p><time datetime="2022-07-01">2022. 07. 01</time></p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!--
+      <section class="group" aria-labelledby="singles-heading">
+        <div class="group-header">
+          <h2 id="singles-heading">싱글 및 EP</h2>
+          <div class="rail-controls">
+            <button type="button" aria-label="싱글 및 EP 이전 카드" data-step="-1"><span class="chevron reverse" aria-hidden="true"></span></button>
+            <button type="button" aria-label="싱글 및 EP 다음 카드" data-step="1"><span class="chevron" aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="rail" role="region" tabindex="0" aria-label="싱글 및 EP 가로 스크롤">
+          <div class="card" aria-hidden="true">
+            <span class="card-shape placeholder"></span>
+            <span class="stroke"></span>
+            <span class="stroke short"></span>
+          </div>
+          <div class="card" aria-hidden="true">
+            <span class="card-shape placeholder"></span>
+            <span class="stroke"></span>
+            <span class="stroke short"></span>
+          </div>
+          <div class="card" aria-hidden="true">
+            <span class="card-shape placeholder"></span>
+            <span class="stroke"></span>
+            <span class="stroke short"></span>
+          </div>
+          <div class="card" aria-hidden="true">
+            <span class="card-shape placeholder"></span>
+            <span class="stroke"></span>
+            <span class="stroke short"></span>
+          </div>
+          <div class="card" aria-hidden="true">
+            <span class="card-shape placeholder"></span>
+            <span class="stroke"></span>
+            <span class="stroke short"></span>
+          </div>
+          <div class="card" aria-hidden="true">
+            <span class="card-shape placeholder"></span>
+            <span class="stroke"></span>
+            <span class="stroke short"></span>
+          </div>
+        </div>
+      </section>
+
+      -->
+
+      <section class="group" aria-labelledby="more-heading">
+        <div class="group-header"><h2 id="more-heading">더 둘러볼 만한 콘텐츠</h2></div>
+        <ul class="rows large-rows" role="list">
+          <li class="row">
+            <img class="tile" src="assets/diary-5244.jpg" alt="풀밭 위의 까치" width="480" height="480" loading="lazy">
+            <span class="work-copy">
+              <span class="work-title">2026년을 정리하며</span>
+              <span class="work-caption">Diary · <time datetime="2026-12-19">2026. 12. 19</time></span>
+            </span>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script id="page-script">
+    const shareButton = document.querySelector(".share-button");
+    const shareStatus = document.querySelector(".share-status");
+    let shareStatusTimer;
+
+    shareButton.addEventListener("click", async () => {
+      const url = new URL(location.href);
+      url.hash = "";
+      url.searchParams.delete("edit");
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "오상우", url: url.href });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(url.href);
+        shareStatus.textContent = "링크 복사 완료";
+        clearTimeout(shareStatusTimer);
+        shareStatusTimer = setTimeout(() => { shareStatus.textContent = ""; }, 2200);
+      } catch {
+        window.prompt("페이지 링크를 복사하세요.", url.href);
+      }
+    });
+
+    if (pageParams.has("preview")) {
+      document.querySelectorAll(".album-link, .work-link").forEach((link) => {
+        const albumUrl = new URL(link.href);
+        albumUrl.searchParams.set("preview", pageParams.get("preview"));
+        link.href = albumUrl.href;
+      });
+    }
+
+    // The album card's cover never moves: the album's black spreads out from it and shrinks back into it.
+    // A work row lands on a scrolled-down track, so the row itself carries over.
+    const albumCover = document.querySelector(".album-link .album-art");
+    window.addEventListener("pagereveal", (event) => {
+      const from = window.navigation?.activation?.from?.url;
+      if (!event.viewTransition || !from || new URL(from).pathname !== new URL("telepix.html", location.href).pathname) return;
+
+      // Back from the album: play its reveal backwards, so its black shrinks into the cover wherever the card now sits.
+      // The album's back link targets #albums-heading, which is not scrolled to yet here, so go there first to measure the card.
+      document.querySelectorAll(".work-link").forEach((row) => { row.style.viewTransitionName = ""; });
+      if (location.hash && navigation.activation.navigationType !== "traverse") {
+        document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+      }
+      const box = albumCover.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const root = document.documentElement;
+      root.style.setProperty("--reveal-x", `${x}px`);
+      root.style.setProperty("--reveal-y", `${y}px`);
+      root.style.setProperty("--reveal-r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+      event.viewTransition.types.add("album-return");
+    });
+    document.querySelectorAll(".album-link, .work-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        const isWork = link.classList.contains("work-link");
+        document.querySelectorAll(".work-link").forEach((row) => { row.style.viewTransitionName = ""; });
+        if (isWork) link.style.viewTransitionName = "telepix-track";
+        // Tell the album page where the cover was so it can spread its black out from there.
+        try {
+          if (isWork) {
+            sessionStorage.removeItem("album-reveal");
+          } else {
+            const box = albumCover.getBoundingClientRect();
+            sessionStorage.setItem("album-reveal", JSON.stringify({ x: box.left + box.width / 2, y: box.top + box.height / 2 }));
+          }
+        } catch {}
+      });
+    });
+
+    const cover = document.querySelector(".cover");
+    const layout = cover.closest(".layout");
+    const coverBackground = layout.querySelector(".cover-background");
+    const editor = document.querySelector(".background-editor");
+    const framingForm = editor.querySelector("form");
+    const zoomInput = framingForm.elements.namedItem("zoom");
+    const xInput = framingForm.elements.namedItem("x");
+    const yInput = framingForm.elements.namedItem("y");
+    const zoomValue = editor.querySelector("#background-zoom-value");
+    const photoWidth = Number(coverBackground.getAttribute("width"));
+    const photoHeight = Number(coverBackground.getAttribute("height"));
+    const framingKey = `profile-background-framing:${coverBackground.getAttribute("src")}`;
+    const editingBackground = pageParams.get("edit") === "background";
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let coverFrame = 0;
+    let coverProgress = -1;
+    let coverOffset = -1;
+
+    function coverGeometry() {
+      const width = layout.clientWidth;
+      const height = cover.clientHeight;
+      const fillScale = Math.max(width / photoWidth, height / photoHeight);
+      const scale = fillScale * zoomInput.valueAsNumber / 100;
+      const imageWidth = photoWidth * scale;
+      const imageHeight = photoHeight * scale;
+      return {
+        width, height, imageWidth, imageHeight, fillScale,
+        panWidth: Math.max(Math.abs(width - imageWidth), width * .24),
+        panHeight: Math.max(Math.abs(height - imageHeight), height * .24),
+      };
+    }
+
+    function renderFraming() {
+      const { width, height, imageWidth, imageHeight, panWidth, panHeight } = coverGeometry();
+      const x = xInput.valueAsNumber;
+      const y = yInput.valueAsNumber;
+      const left = (width - imageWidth) / 2 + (x / 100 - .5) * panWidth;
+      const top = cover.offsetTop + (height - imageHeight) / 2 + (y / 100 - .5) * panHeight;
+      const coverBottom = cover.offsetTop + height;
+      layout.style.setProperty("--cover-image-width", `${imageWidth}px`);
+      layout.style.setProperty("--cover-image-height", `${imageHeight}px`);
+      layout.style.setProperty("--cover-image-left", `${left}px`);
+      layout.style.setProperty("--cover-image-top", `${top}px`);
+      layout.style.setProperty("--cover-bottom", `${coverBottom}px`);
+      zoomValue.value = `${zoomInput.value}%`;
+    }
+
+    function setFraming(values) {
+      for (const input of [zoomInput, xInput, yInput]) {
+        if (Number.isFinite(values[input.name])) input.valueAsNumber = values[input.name];
+      }
+      renderFraming();
+    }
+
+    if (editingBackground) {
+      editor.hidden = false;
+      cover.dataset.editing = "";
+      let drag;
+
+      framingForm.addEventListener("input", renderFraming);
+      editor.querySelector("#fill-background").addEventListener("click", () => {
+        setFraming({ zoom: 100, x: 50, y: 50 });
+      });
+      editor.querySelector("#fit-background").addEventListener("click", () => {
+        const { width, height, fillScale } = coverGeometry();
+        const fitScale = Math.min(width / photoWidth, height / photoHeight);
+        const step = Number(zoomInput.step);
+        const zoom = Math.floor(fitScale / fillScale * 100 / step) * step;
+        setFraming({ zoom, x: 50, y: 50 });
+      });
+
+      framingForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const framing = { zoom: zoomInput.valueAsNumber, x: xInput.valueAsNumber, y: yInput.valueAsNumber };
+        try {
+          localStorage.setItem(framingKey, JSON.stringify(framing));
+        } catch {
+          editor.querySelector(".editor-status").textContent = "이 브라우저에서 구도를 저장할 수 없어요.";
+          return;
+        }
+        const pageUrl = new URL(location.href);
+        pageUrl.searchParams.delete("edit");
+        location.assign(pageUrl.href);
+      });
+
+      cover.addEventListener("pointerdown", (event) => {
+        if (!event.isPrimary || event.button !== 0) return;
+
+        const { panWidth, panHeight } = coverGeometry();
+        drag = {
+          id: event.pointerId, startX: event.clientX, startY: event.clientY,
+          x: xInput.valueAsNumber, y: yInput.valueAsNumber, panWidth, panHeight,
+        };
+        cover.setAttribute("data-dragging", "");
+        cover.setPointerCapture(event.pointerId);
+      });
+
+      cover.addEventListener("pointermove", (event) => {
+        if (drag?.id !== event.pointerId) return;
+        setFraming({
+          x: drag.x + (event.clientX - drag.startX) / drag.panWidth * 100,
+          y: drag.y + (event.clientY - drag.startY) / drag.panHeight * 100,
+        });
+      });
+
+      cover.addEventListener("lostpointercapture", (event) => {
+        if (drag?.id !== event.pointerId) return;
+        drag = undefined;
+        cover.removeAttribute("data-dragging");
+      });
+    }
+
+    try {
+      setFraming(JSON.parse(localStorage.getItem(framingKey)) ?? {});
+    } catch {
+      renderFraming();
+    }
+    const framingObserver = new ResizeObserver(renderFraming);
+    framingObserver.observe(layout);
+    framingObserver.observe(cover);
+    framingObserver.observe(editor);
+
+    function updateCover() {
+      coverFrame = 0;
+      const height = cover.clientHeight;
+      const distance = (editingBackground || reducedMotion.matches) ? 0 : Math.max(0, window.scrollY);
+      const progress = Math.min(distance / (height * .52), 1);
+      const offset = Math.min(distance * .38, height * .7);
+      if (progress === coverProgress && offset === coverOffset) return;
+
+      coverProgress = progress;
+      coverOffset = offset;
+      layout.style.setProperty("--cover-progress", progress);
+      layout.style.setProperty("--cover-offset", `${offset}px`);
+    }
+
+    function scheduleCoverUpdate() {
+      if (!coverFrame) coverFrame = requestAnimationFrame(updateCover);
+    }
+
+    window.addEventListener("scroll", scheduleCoverUpdate, { passive: true });
+    window.addEventListener("resize", scheduleCoverUpdate);
+    reducedMotion.addEventListener("change", scheduleCoverUpdate);
+    updateCover();
+
+    document.querySelectorAll(".rail-controls").forEach((controls) => {
+      const rail = controls.closest("section").querySelector(".rail");
+      const [previous, next] = controls.querySelectorAll("button");
+
+      function updateControls() {
+        const maxScroll = rail.scrollWidth - rail.clientWidth;
+        const canScroll = maxScroll > 1;
+        controls.hidden = !canScroll;
+        rail.tabIndex = canScroll ? 0 : -1;
+        previous.disabled = rail.scrollLeft <= 1;
+        next.disabled = rail.scrollLeft >= maxScroll - 1;
+      }
+
+      controls.addEventListener("click", (event) => {
+        const button = event.target.closest("button");
+        if (!button) return;
+
+        const cardWidth = rail.firstElementChild.getBoundingClientRect().width;
+        const gap = parseFloat(getComputedStyle(rail).columnGap);
+        rail.scrollBy({
+          left: Number(button.dataset.step) * (cardWidth + gap),
+          behavior: reducedMotion.matches ? "instant" : "smooth",
+        });
+      });
+      rail.addEventListener("scroll", updateControls, { passive: true });
+      new ResizeObserver(updateControls).observe(rail);
+      updateControls();
+    });
+  </script>
+</body>
+</html>
